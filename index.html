@@ -4,61 +4,204 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Test di un sito di carpooling</title>
+<title>Prova un sito di carpooling: 20 minuti per un progetto di studio</title>
+<meta name="description" content="Prova il prototipo di un sito di carpooling casa-lavoro: 5 compiti brevi, circa 20 minuti, da computer. Anonimo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mi aiuti a provare un sito di carpooling?">
+<meta property="og:description" content="5 compiti brevi, circa 20 minuti, da computer. Anonimo: niente nome, niente email.">
+<meta property="og:image" content="https://samuelgarbarino.github.io/test-carpooling/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090963">
 <style>
 @layer reset, tokens, base, componenti, utilita;
-@layer reset { *,*::before,*::after{box-sizing:border-box} body,h1,h2,p,fieldset{margin:0} fieldset{border:0;padding:0;min-width:0} [hidden]{display:none !important} }
+@layer reset {
+  *,*::before,*::after{box-sizing:border-box}
+  body,h1,h2,h3,p,ol,ul,fieldset,dialog{margin:0}
+  fieldset{border:0;padding:0;min-width:0}
+  [hidden]{display:none !important}
+}
 @layer tokens { :root{
-  --font: "Inter", system-ui, sans-serif;
-  --testo: #1f2328; --testo-2: #4a4a4a; --fondo: #ffffff; --fondo-2: #f4f6f8; --bordo: #c9ced4;
-  --azione: #3c77b2; --azione-testo: #ffffff; --rosso: #b3261e; --focus: #1d4f80;
-  --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --raggio: .5rem;
+  --font: "DM Sans", "Inter", "Segoe UI", system-ui, sans-serif;
+  --accento: #090963; --accento-2: #2b2b9a; --accento-chiaro: #ebebf8; --accento-tenue: #f6f6fc;
+  --testo: #14142b; --testo-2: #4a4a63; --fondo: #ffffff; --fondo-2: #f7f7fb; --bordo: #d9d9e6; --bordo-forte: #8a8aa3;
+  --verde: #1b6e3c; --verde-chiaro: #e6f4ec; --rosso: #b3261e; --rosso-chiaro: #fbeceb;
+  --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s5: 3rem;
+  --r1: .5rem; --r2: .875rem; --r3: 1.25rem; --pillola: 999px;
+  --ombra: 0 1px 2px rgb(9 9 99 / .06), 0 8px 24px rgb(9 9 99 / .08);
+  --pannello: 24rem;
 } }
 @layer base {
-  body{font-family:var(--font);color:var(--testo);background:var(--fondo);line-height:1.5;font-size:1rem}
-  h1{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.2}
+  html{color-scheme:light}
+  body{font-family:var(--font);color:var(--testo);background:var(--fondo-2);line-height:1.55;font-size:1rem;min-height:100vh}
+  h1{font-size:clamp(1.625rem,1.2rem + 1.4vw,2.25rem);line-height:1.15;letter-spacing:-.01em}
   h2{font-size:1.25rem;line-height:1.3}
+  h3{font-size:1rem;line-height:1.35}
   p,li,legend{max-width:65ch}
-  :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  a{color:var(--accento-2)}
+  :focus-visible{outline:3px solid var(--accento-2);outline-offset:2px}
+  [tabindex="-1"]:focus{outline:none}
   .salta{position:absolute;left:-999rem}
-  .salta:focus{left:var(--s2);top:var(--s2);background:var(--fondo);padding:var(--s1)}
+  .salta:focus{left:var(--s2);top:var(--s2);background:var(--fondo);padding:var(--s1);z-index:10}
+  .solo-lettori{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  svg{flex:none}
 }
 @layer componenti {
-  .schermo{max-width:46rem;margin-inline:auto;padding:var(--s4) var(--s2);display:grid;gap:var(--s2)}
-  .bottone{font:inherit;font-weight:600;min-height:44px;padding:var(--s1) var(--s3);border-radius:var(--raggio);border:2px solid var(--azione);background:var(--azione);color:var(--azione-testo);cursor:pointer;justify-self:start}
-  .bottone--secondario{background:var(--fondo);color:var(--azione)}
-  .bottone:disabled{opacity:.5;cursor:not-allowed}
-  .avviso{background:var(--fondo-2);border:1px solid var(--bordo);padding:var(--s2);border-radius:var(--raggio)}
-  .errore{color:var(--rosso);font-weight:600}
-  .scelte{display:flex;flex-wrap:wrap;gap:var(--s1);margin-block:var(--s1)}
-  .scelte label{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:var(--s1);border:1px solid var(--bordo);border-radius:var(--raggio);cursor:pointer}
-  .scelte label:has(input:checked){border-color:var(--azione);background:var(--fondo-2)}
-  .estremi{display:flex;justify-content:space-between;color:var(--testo-2);font-size:.875rem;max-width:30rem}
-  .campo{display:grid;gap:.25rem}
-  .campo select{font:inherit;min-height:44px;padding:var(--s1);max-width:20rem}
-  /* compito: istruzioni a sinistra, prototipo a destra */
-  .compito{display:grid;grid-template-columns:22rem 1fr;height:100vh}
-  .compito__pannello{padding:var(--s3);overflow:auto;border-right:1px solid var(--bordo);display:grid;align-content:start;gap:var(--s2);background:var(--fondo-2)}
-  .compito__prototipo{width:100%;height:100%;border:0}
-  .registra{display:flex;align-items:center;gap:var(--s1);font-size:.875rem;color:var(--testo-2)}
-  .registra::before{content:"";width:.75rem;height:.75rem;border-radius:50%;background:var(--rosso)}
-  .sus{display:grid;gap:var(--s3)}
+  /* barra in alto */
+  .testata{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s3);min-height:3.5rem;background:var(--fondo);border-bottom:1px solid var(--bordo)}
+  .testata__marchio{display:flex;align-items:center;gap:var(--s1);font-weight:700;color:var(--accento);white-space:nowrap}
+  .testata{padding-inline:var(--s2)}
+  .testata__passi{flex:1;display:flex;justify-content:center}
+  .passi{display:flex;gap:.375rem;list-style:none;padding:0}
+  .passi li{width:.875rem;height:.375rem;border-radius:var(--pillola);background:var(--bordo)}
+  .passi li.fatto{background:var(--accento)}
+  .passi li.attivo{background:var(--accento-2);opacity:.55}
+  .testata__rec{display:flex;align-items:center;gap:var(--s1)}
+  .rec{display:inline-flex;align-items:center;gap:.375rem;font-size:.875rem;font-weight:600;color:var(--rosso);font-variant-numeric:tabular-nums}
+  .rec::before{content:"";width:.625rem;height:.625rem;border-radius:50%;background:var(--rosso)}
+
+  /* pagine centrate */
+  .schermo{max-width:44rem;margin-inline:auto;padding:var(--s4) var(--s2) var(--s5);display:grid;gap:var(--s3)}
+  .carta{background:var(--fondo);border:1px solid var(--bordo);border-radius:var(--r3);padding:var(--s3);box-shadow:var(--ombra);display:grid;gap:var(--s2)}
+  .occhiello{font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accento-2)}
+  .intro{display:grid;gap:var(--s2)}
+  .intro p{font-size:1.0625rem;color:var(--testo-2)}
+  .fatti{display:grid;gap:var(--s1);list-style:none;padding:0}
+  .fatti li{display:flex;align-items:center;gap:var(--s1);padding:var(--s1) var(--s2);background:var(--fondo);border:1px solid var(--bordo);border-radius:var(--r2);font-weight:500}
+  .fatti svg{color:var(--accento)}
+  .nota{display:flex;gap:var(--s2);padding:var(--s2);border-radius:var(--r2);background:var(--accento-chiaro);color:var(--testo);font-size:.9375rem}
+  .nota svg{color:var(--accento);margin-top:.125rem}
+
+  /* bottoni */
+  .bottone{font:inherit;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:var(--s1) var(--s3);border-radius:var(--pillola);border:2px solid var(--accento);background:var(--accento);color:var(--fondo);cursor:pointer;text-decoration:none;justify-self:start}
+  .bottone:hover{background:var(--accento-2);border-color:var(--accento-2)}
+  .bottone--secondario{background:var(--fondo);color:var(--accento)}
+  .bottone--secondario:hover{background:var(--accento-chiaro);border-color:var(--accento)}
+  .bottone--pericolo{background:var(--fondo);color:var(--rosso);border-color:var(--rosso)}
+  .bottone--pericolo:hover{background:var(--rosso-chiaro);border-color:var(--rosso)}
+  .bottone--piccolo{min-height:36px;padding:.25rem var(--s2);font-size:.875rem}
+  .bottone--largo{justify-self:stretch}
+  .azioni{display:flex;flex-wrap:wrap;gap:var(--s1)}
+
+  /* form */
+  .campo{display:grid;gap:.375rem}
+  .campo label,.campo legend{font-weight:600}
+  .campo select{font:inherit;min-height:48px;padding:var(--s1) var(--s2);border:1px solid var(--bordo-forte);border-radius:var(--r1);background:var(--fondo);color:var(--testo);max-width:22rem}
+  .spunta{display:flex;gap:var(--s1);align-items:flex-start;cursor:pointer}
+  .spunta input{width:1.25rem;height:1.25rem;margin-top:.15rem;accent-color:var(--accento)}
+  .errore{display:flex;gap:var(--s1);align-items:center;padding:var(--s1) var(--s2);border-radius:var(--r1);background:var(--rosso-chiaro);color:var(--rosso);font-weight:600}
+
+  /* scale di valutazione */
+  .scala{display:grid;gap:var(--s1)}
+  .scala__valori{display:grid;grid-template-columns:repeat(5,minmax(2.75rem,1fr));gap:.375rem}
+  .scala__valori--7{grid-template-columns:repeat(7,minmax(2.5rem,1fr))}
+  .fase{display:grid;gap:var(--s2)}
+  .scala__valori label{position:relative;display:grid;place-items:center;min-height:48px;border:1px solid var(--bordo-forte);border-radius:var(--r1);background:var(--fondo);font-weight:600;cursor:pointer}
+  .scala__valori input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .scala__valori label:hover{background:var(--accento-tenue)}
+  .scala__valori label:has(input:checked){background:var(--accento);border-color:var(--accento);color:var(--fondo)}
+  .scala__valori label:has(input:focus-visible){outline:3px solid var(--accento-2);outline-offset:2px}
+  .scala__estremi{display:flex;justify-content:space-between;gap:var(--s2);color:var(--testo-2);font-size:.8125rem}
+
+  /* schermata dei compiti */
+  .compito{display:grid;grid-template-rows:auto 1fr;min-height:calc(100vh - 3.5rem)}
+  .compito__pannello{padding:var(--s3);display:grid;align-content:start;gap:var(--s2);background:var(--fondo);border-bottom:1px solid var(--bordo)}
+  .compito__prototipo{width:100%;height:75vh;border:0;background:var(--fondo-2)}
+  .compito__testo{font-size:1.0625rem;padding:var(--s2);border-radius:var(--r2);background:var(--accento-tenue);border:1px solid var(--accento-chiaro)}
+  .puntini{display:flex;gap:.375rem;list-style:none;padding:0}
+  .puntini li{width:1.75rem;height:1.75rem;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;border:2px solid var(--bordo);color:var(--testo-2)}
+  .puntini li.fatto{background:var(--accento);border-color:var(--accento);color:var(--fondo)}
+  .puntini li.attivo{border-color:var(--accento);color:var(--accento)}
+  .aiuto{font-size:.875rem;color:var(--testo-2)}
+  .aiuto summary{cursor:pointer;font-weight:600;color:var(--accento-2);min-height:24px}
+  .voce{display:flex;gap:var(--s1);font-size:.9375rem;color:var(--testo-2)}
+  .voce svg{color:var(--accento);margin-top:.15rem}
+
+  /* conferma a fine compito */
+  .conferma{margin:auto;border:0;border-radius:var(--r3);padding:var(--s4) var(--s3);max-width:26rem;width:calc(100% - 2rem);text-align:center;box-shadow:var(--ombra)}
+  .conferma::backdrop{background:rgb(9 9 99 / .45)}
+  .conferma__corpo{display:grid;gap:var(--s2);justify-items:center}
+  .conferma p{color:var(--testo-2)}
+  .conferma .bottone{justify-self:center}
+  .spunta-grande{width:5.5rem;height:5.5rem}
+
+  /* SUS */
+  .frase{display:grid;gap:var(--s1);padding:var(--s2);border-radius:var(--r2);background:var(--fondo-2)}
+  #frasi-sus{display:grid;gap:var(--s1)}
+  .frase legend{font-weight:600;float:left;width:100%;margin-bottom:var(--s1)}
+  .contatore{font-size:.875rem;color:var(--testo-2);font-variant-numeric:tabular-nums}
+
+  /* fine */
+  .passi-invio{display:grid;gap:var(--s2);list-style:none;padding:0;counter-reset:passo}
+  .passi-invio li{display:grid;grid-template-columns:2rem 1fr;gap:var(--s2);align-items:start;counter-increment:passo}
+  .passi-invio li::before{content:counter(passo);width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--accento);color:var(--fondo);font-weight:700}
+  .file{font-family:ui-monospace,Consolas,monospace;font-size:.875rem;background:var(--fondo-2);padding:.125rem .375rem;border-radius:.25rem;word-break:break-all}
+  .centro{text-align:center;justify-items:center}
+
+  @media (min-width: 40em) {
+    .passi li{width:2rem}
+    .testata{padding-inline:var(--s3)}
+    .fatti{grid-template-columns:repeat(3,1fr)}
+    .fatti li{flex-direction:column;text-align:center;padding:var(--s2)}
+  }
+  @media (min-width: 64em) {
+    .compito{grid-template-columns:var(--pannello) 1fr;grid-template-rows:none;height:calc(100vh - 3.5rem)}
+    .compito__pannello{border-bottom:0;border-right:1px solid var(--bordo);overflow:auto}
+    .compito__prototipo{height:100%}
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .conferma[open]{animation:entra .25s ease-out}
+    .spunta-grande circle{stroke-dasharray:240;stroke-dashoffset:240;animation:traccia .5s ease-out forwards}
+    .spunta-grande path{stroke-dasharray:60;stroke-dashoffset:60;animation:traccia .35s .35s ease-out forwards}
+    @keyframes entra{from{opacity:0;transform:translateY(.5rem) scale(.98)}}
+    @keyframes traccia{to{stroke-dashoffset:0}}
+  }
 }
 </style>
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="testata">
+  <span class="testata__marchio">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2.7-3.6A2 2 0 0 0 13.7 6H6.3a2 2 0 0 0-1.6.9L2 10.5V16c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg>
+    Test di usabilità
+  </span>
+  <nav class="testata__passi" aria-label="Avanzamento del test">
+    <ol class="passi" id="passi"></ol>
+    <p class="solo-lettori" id="passo-testo" aria-live="polite"></p>
+  </nav>
+  <div class="testata__rec" id="barra-rec" hidden>
+    <span class="rec" id="rec">REC 00:00</span>
+    <button class="bottone bottone--pericolo bottone--piccolo" type="button" id="b-interrompi">Interrompi</button>
+  </div>
+</header>
+
 <main id="contenuto">
 
 <!-- 1. Benvenuto, consenso e screener -->
 <section class="schermo" id="s-benvenuto" aria-labelledby="t-benvenuto">
-  <h1 id="t-benvenuto">Prova di un sito di carpooling</h1>
-  <p>Grazie per il tuo aiuto. Proverai il prototipo di un sito di carpooling per andare al lavoro, svolgendo 5 compiti brevi. Servono circa 20 minuti e un computer con microfono, con Chrome, Edge o Firefox.</p>
-  <p>Stiamo valutando il sito, non te: non ci sono risposte giuste o sbagliate. Mentre lo usi, di' ad alta voce cosa guardi, cosa pensi e cosa ti aspetti.</p>
-  <div class="avviso">
-    <p><strong>Cosa viene registrato:</strong> questa scheda del browser e la tua voce, solo mentre fai il test. Il video resta sul tuo computer: alla fine lo scarichi e lo invii tu. Non ti chiediamo nome né email. Il video serve solo per analizzare il sito in un progetto di studio; nella presentazione finale compaiono solo immagini dello schermo, mai la voce.</p>
+  <div class="carta" id="avviso-telefono" hidden>
+    <h2>Apri questo link dal computer</h2>
+    <p>Il test registra lo schermo e da telefono o tablet non si può fare. Copia il link e aprilo dal computer con Chrome, Edge o Firefox, oppure mandalo a te stesso via email o WhatsApp.</p>
+    <div class="azioni"><button class="bottone" type="button" id="b-copia">Copia il link</button></div>
+    <p class="contatore" id="copiato" aria-live="polite"></p>
   </div>
-  <form id="f-benvenuto" class="schermo" novalidate>
+  <div class="intro">
+    <p class="occhiello">Progetto di studio</p>
+    <h1 id="t-benvenuto">Mi aiuti a provare un sito di carpooling?</h1>
+    <p>Proverai il prototipo di un sito per condividere l'auto nel tragitto casa-lavoro, con 5 compiti brevi. Mentre lo usi, di' ad alta voce cosa guardi, cosa pensi e cosa ti aspetti.</p>
+  </div>
+  <ul class="fatti">
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Circa 20 minuti</li>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Computer con microfono</li>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Anonimo</li>
+  </ul>
+  <p class="nota"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Stiamo valutando il sito, non te: non ci sono risposte giuste o sbagliate. Se qualcosa non ti è chiaro, è proprio quello che ci serve sapere.</span></p>
+
+  <form id="f-benvenuto" class="carta" novalidate>
+    <h2>Prima di iniziare</h2>
     <div class="campo">
       <label for="giorni">In una settimana tipo, quanti giorni ti sposti per andare al lavoro o in sede?</label>
       <select id="giorni" required><option value="">Scegli</option><option>0</option><option>1</option><option>2-3</option><option>4-5</option></select>
@@ -71,73 +214,125 @@
       <label for="genere">Genere</label>
       <select id="genere" required><option value="">Scegli</option><option>Donna</option><option>Uomo</option><option>Altro o preferisco non dirlo</option></select>
     </div>
-    <label><input type="checkbox" id="consenso" required> Ho letto cosa viene registrato e acconsento.</label>
+    <details class="aiuto">
+      <summary>Cosa viene registrato e dove finisce</summary>
+      <p>Questa scheda del browser e la tua voce, solo mentre fai il test. Il video resta sul tuo computer: alla fine lo scarichi e lo invii tu. Non ti chiediamo nome né email. Serve solo per analizzare il sito in un progetto di studio; nella presentazione finale compaiono solo immagini dello schermo, mai la voce.</p>
+    </details>
+    <label class="spunta"><input type="checkbox" id="consenso" required> <span>Ho letto cosa viene registrato e acconsento.</span></label>
     <p class="errore" id="err-benvenuto" role="alert" hidden></p>
-    <button class="bottone" type="submit">Continua</button>
+    <button class="bottone" type="submit">Continua
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </form>
 </section>
 
 <!-- 2. Avvio della registrazione -->
 <section class="schermo" id="s-avvio" aria-labelledby="t-avvio" hidden>
-  <h1 id="t-avvio">Avvia la registrazione</h1>
-  <p>Premendo il pulsante, il browser ti chiede due permessi:</p>
-  <ol>
-    <li>il <strong>microfono</strong>: consenti;</li>
-    <li>cosa condividere: scegli <strong>questa scheda</strong> ("Scheda di Chrome" o "Questa scheda") e conferma.</li>
-  </ol>
-  <p>Durante il test resta in questa scheda: il prototipo si apre qui dentro.</p>
-  <p class="errore" id="err-avvio" role="alert" hidden></p>
-  <button class="bottone" type="button" id="b-avvia">Avvia la registrazione e inizia</button>
+  <div class="intro">
+    <p class="occhiello">Registrazione</p>
+    <h1 id="t-avvio">Avvia la registrazione</h1>
+    <p>Premendo il pulsante, il browser ti chiede due permessi.</p>
+  </div>
+  <div class="carta">
+    <ol class="passi-invio">
+      <li><div><h3>Microfono</h3><p>Premi <strong>Consenti</strong>.</p></div></li>
+      <li><div><h3>Cosa condividere</h3><p>Scegli <strong>questa scheda</strong> ("Scheda di Chrome" o "Questa scheda") e premi <strong>Condividi</strong>.</p></div></li>
+      <li><div><h3>Resta qui</h3><p>Il prototipo si apre in questa pagina. Puoi interrompere quando vuoi con il pulsante in alto a destra.</p></div></li>
+    </ol>
+    <p class="errore" id="err-avvio" role="alert" hidden></p>
+    <button class="bottone" type="button" id="b-avvia">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Avvia la registrazione e inizia</button>
+  </div>
 </section>
 
 <!-- 3. Compiti -->
 <section class="compito" id="s-compito" aria-labelledby="t-compito" hidden>
   <div class="compito__pannello">
-    <p class="registra">Registrazione in corso</p>
+    <ol class="puntini" id="puntini" aria-hidden="true"></ol>
     <h1 id="t-compito">Compito <span id="n-compito"></span> di 5</h1>
-    <div id="testo-compito"></div>
-    <p class="avviso">Se ti blocchi, puoi tornare alla homepage dal logo e riprovare, oppure passare al compito successivo: va bene anche così.</p>
-    <button class="bottone" type="button" id="b-finito">Ho finito questo compito</button>
-    <form id="f-seq" hidden>
-      <fieldset>
+
+    <div id="fase-compito" class="fase">
+      <p class="compito__testo" id="testo-compito"></p>
+      <p class="voce"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10a7 7 0 0 1-14 0M12 17v5"/></svg><span>Ricordati di dire ad alta voce cosa pensi.</span></p>
+      <button class="bottone bottone--largo" type="button" id="b-finito">Ho finito questo compito</button>
+      <details class="aiuto">
+        <summary>Mi sono bloccato</summary>
+        <p>Puoi tornare alla homepage dal logo e riprovare, oppure premere "Ho finito questo compito" e passare al successivo: va bene anche così.</p>
+      </details>
+    </div>
+
+    <form id="f-seq" class="scala" hidden novalidate>
+      <fieldset class="scala">
         <legend><strong>Nel complesso, quanto è stato facile o difficile questo compito?</strong></legend>
-        <div class="scelte" id="scelte-seq"></div>
-        <div class="estremi"><span>1 Molto difficile</span><span>7 Molto facile</span></div>
+        <div class="scala__valori scala__valori--7" id="scelte-seq"></div>
+        <div class="scala__estremi"><span>1 Molto difficile</span><span>7 Molto facile</span></div>
       </fieldset>
-      <p>Poi rispondi ad alta voce: <strong id="domanda-aperta"></strong></p>
+      <p class="voce"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10a7 7 0 0 1-14 0M12 17v5"/></svg><span>Poi rispondi ad alta voce: <strong id="domanda-aperta"></strong></span></p>
       <p class="errore" id="err-seq" role="alert" hidden></p>
-      <button class="bottone" type="submit">Compito successivo</button>
+      <button class="bottone bottone--largo" type="submit">Conferma</button>
     </form>
   </div>
-  <iframe class="compito__prototipo" id="prototipo" title="Prototipo del sito" allowfullscreen></iframe>
+  <iframe class="compito__prototipo" id="prototipo" title="Prototipo del sito di carpooling" allowfullscreen></iframe>
 </section>
 
 <!-- 4. SUS e domande finali -->
 <section class="schermo" id="s-sus" aria-labelledby="t-sus" hidden>
-  <p class="registra">Registrazione in corso</p>
-  <h1 id="t-sus">Il sito nel suo insieme</h1>
-  <p>Indica quanto sei d'accordo con ogni frase, da 1 (per niente d'accordo) a 5 (del tutto d'accordo).</p>
-  <form id="f-sus" class="sus" novalidate>
-    <div id="frasi-sus" class="sus"></div>
-    <div class="avviso">
-      <p><strong>Ultime domande, rispondi ad alta voce:</strong></p>
-      <ol><li>Cosa ti è piaciuto di più?</li><li>Cosa ti ha messo più in difficoltà?</li><li>Se potessi cambiare una cosa del sito, quale sarebbe?</li></ol>
-    </div>
-    <p class="errore" id="err-sus" role="alert" hidden></p>
-    <button class="bottone" type="submit">Ho risposto, termina il test</button>
+  <div class="intro">
+    <p class="occhiello">Questionario finale</p>
+    <h1 id="t-sus">Il sito nel suo insieme</h1>
+    <p>Hai finito i compiti. Indica quanto sei d'accordo con ogni frase.</p>
+  </div>
+  <form id="f-sus" class="carta" novalidate>
+    <p class="contatore" id="contatore-sus" aria-live="polite">0 di 10 risposte</p>
+    <div id="frasi-sus"></div>
   </form>
+  <div class="carta" id="domande-finali">
+    <h2>Ultime 3 domande, rispondi ad alta voce</h2>
+    <ol><li>Cosa ti è piaciuto di più?</li><li>Cosa ti ha messo più in difficoltà?</li><li>Se potessi cambiare una cosa del sito, quale sarebbe?</li></ol>
+    <p class="errore" id="err-sus" role="alert" hidden></p>
+    <button class="bottone" type="submit" form="f-sus">Ho risposto, termina il test</button>
+  </div>
 </section>
 
 <!-- 5. Fine -->
 <section class="schermo" id="s-fine" aria-labelledby="t-fine" hidden>
-  <h1 id="t-fine">Grazie, hai finito</h1>
-  <p>Il browser ha scaricato due file nella cartella Download: <strong id="nome-video"></strong> (il video) e <strong id="nome-dati"></strong> (le risposte).</p>
-  <p>Invia entrambi i file a <a href="mailto:contact@bysamlab.com">contact@bysamlab.com</a>. Se il video è troppo grande per l'email, usa <a href="https://wetransfer.com" rel="noopener">WeTransfer</a> (gratis, senza registrazione) con lo stesso indirizzo.</p>
-  <p>Se i download non sono partiti, usa questi pulsanti:</p>
-  <p><a class="bottone" id="l-video" download>Scarica il video</a> <a class="bottone bottone--secondario" id="l-dati" download>Scarica le risposte</a></p>
+  <div class="carta centro">
+    <svg class="spunta-grande" viewBox="0 0 88 88" fill="none" aria-hidden="true"><circle cx="44" cy="44" r="38" stroke="#1b6e3c" stroke-width="5"/><path d="M28 45l11 11 21-23" stroke="#1b6e3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1 id="t-fine">Grazie, hai finito</h1>
+    <p id="fine-sottotitolo">Manca solo l'invio dei due file.</p>
+  </div>
+  <div class="carta">
+    <ol class="passi-invio">
+      <li><div><h3>Controlla i download</h3><p>Nella cartella Download trovi <span class="file" id="nome-video"></span> e <span class="file" id="nome-dati"></span>. Se non ci sono, scaricali qui:</p>
+        <div class="azioni"><a class="bottone bottone--secondario bottone--piccolo" id="l-video" download>Scarica il video</a><a class="bottone bottone--secondario bottone--piccolo" id="l-dati" download>Scarica le risposte</a></div></div></li>
+      <li><div><h3>Invia i due file</h3><p>Allegali a un'email a <a href="mailto:contact@bysamlab.com">contact@bysamlab.com</a>. Se il video supera i 20 MB, usa <a href="https://wetransfer.com" rel="noopener" target="_blank">WeTransfer</a> (gratis, senza registrazione) con lo stesso indirizzo.</p>
+        <a class="bottone bottone--piccolo" id="l-email" href="mailto:contact@bysamlab.com">Scrivi l'email</a></div></li>
+      <li><div><h3>Fatto</h3><p>Puoi chiudere questa pagina. Grazie davvero per il tuo tempo.</p></div></li>
+    </ol>
+  </div>
 </section>
 
 </main>
+
+<dialog class="conferma" id="d-conferma" aria-labelledby="t-conferma">
+  <div class="conferma__corpo">
+    <svg class="spunta-grande" viewBox="0 0 88 88" fill="none" aria-hidden="true"><circle cx="44" cy="44" r="38" stroke="#1b6e3c" stroke-width="5"/><path d="M28 45l11 11 21-23" stroke="#1b6e3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 id="t-conferma">Compito <span id="n-conferma"></span> completato</h2>
+    <p>Grazie! Qualunque cosa sia successa, ci è utile: stiamo valutando il sito, non te.</p>
+    <button class="bottone" type="button" id="b-prossimo"></button>
+  </div>
+</dialog>
+
+<dialog class="conferma" id="d-interrompi" aria-labelledby="t-interrompi">
+  <div class="conferma__corpo">
+    <h2 id="t-interrompi">Vuoi interrompere il test?</h2>
+    <p>La registrazione si ferma e scarichiamo quello che hai fatto finora. Anche un test a metà ci è utile.</p>
+    <div class="azioni">
+      <button class="bottone bottone--pericolo" type="button" id="b-interrompi-si">Interrompi e salva</button>
+      <button class="bottone bottone--secondario" type="button" id="b-interrompi-no">Continua il test</button>
+    </div>
+  </div>
+</dialog>
+
 <script>
 // Prototipo e compiti: stesso test di U1 e U2 (materiali-sessioni.md, sezione 7)
 const FIGMA = 'https://embed.figma.com/proto/KosMnGIiNCr9cgBZdTs4Gu/JojobRT---prototipo-User-Test?starting-point-node-id=3027%3A9791&hotspot-hints=0&scaling=scale-down-width&hide-ui=1&embed-host=share&node-id=';
@@ -149,25 +344,39 @@ const COMPITI = [
   {id: 4, nodo: '3027-10220', testo: "Sei Laura e usi il servizio da qualche mese. Vuoi sapere quanta CO₂ hai evitato quest'anno condividendo l'auto.", aperta: 'Quale dato hai trovato? Spiega cosa significa per te.'},
 ];
 const SUS = ['Penso che mi piacerebbe usare questo sito spesso.','Ho trovato il sito inutilmente complesso.','Ho trovato il sito facile da usare.',"Penso che avrei bisogno dell'aiuto di una persona esperta per usarlo.",'Ho trovato le varie funzioni del sito ben integrate.','Ho trovato troppe incoerenze nel sito.','Penso che la maggior parte delle persone imparerebbe a usare questo sito molto in fretta.','Ho trovato il sito molto macchinoso da usare.','Ho usato il sito con sicurezza.','Ho dovuto imparare molte cose prima di riuscire a usare il sito.'];
+// avanzamento in testata: benvenuto, registrazione, 5 compiti, questionario, invio
+const PASSI = ['Benvenuto', 'Registrazione', ...COMPITI.map((_, i) => `Compito ${i + 1}`), 'Questionario', 'Invio'];
 
 const $ = id => document.getElementById(id);
 const parametri = new URLSearchParams(location.search);
 const codice = (parametri.get('t') || 'T').replace(/[^A-Za-z0-9]/g, '').slice(0, 8); // ?t=U3
 const prova = parametri.has('prova'); // ?prova: senza registrazione, per controllare il percorso
 const data = new Date().toISOString().slice(0, 10).replaceAll('-', '');
-const dati = {codice, data, compiti: [], sus: [], note: prova ? 'modalità prova, nessuna registrazione' : ''};
-let registratore, pezzi = [], t0 = 0, iCompito = 0, inizioCompito = 0;
+const dati = {codice, data, compiti: [], sus: [], note: prova ? 'modalità prova, nessuna registrazione;' : ''};
+let registratore, pezzi = [], t0 = 0, iCompito = 0, inizioCompito = 0, timer, chiuso = false;
 const secondi = () => Math.round((performance.now() - t0) / 1000);
 
-function mostra(id) {
+function passo(n) {
+  $('passi').innerHTML = PASSI.map((_, i) => `<li class="${i < n ? 'fatto' : i === n ? 'attivo' : ''}"></li>`).join('');
+  $('passo-testo').textContent = `Passo ${n + 1} di ${PASSI.length}: ${PASSI[n]}`;
+}
+function mostra(id, n) {
   for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== id;
+  passo(n);
   const titolo = $(id).querySelector('h1');
   titolo.tabIndex = -1; titolo.focus();
+  scrollTo(0, 0);
 }
 function errore(id, testo) { $(id).textContent = testo; $(id).hidden = !testo; }
-function scala(nome, max, etichetta) {
-  return Array.from({length: max}, (_, i) => `<label><input type="radio" name="${nome}" value="${i + 1}" required>${i + 1}<span class="salta">${etichetta}</span></label>`).join('');
+function scala(nome, max) {
+  return Array.from({length: max}, (_, i) => `<label><input type="radio" name="${nome}" value="${i + 1}" required>${i + 1}</label>`).join('');
 }
+passo(0);
+if (!navigator.mediaDevices?.getDisplayMedia && !prova) $('avviso-telefono').hidden = false;
+$('b-copia').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(location.href); $('copiato').textContent = 'Link copiato.'; }
+  catch { $('copiato').textContent = location.href; }
+});
 
 $('f-benvenuto').addEventListener('submit', e => {
   e.preventDefault();
@@ -176,8 +385,8 @@ $('f-benvenuto').addEventListener('submit', e => {
   errore('err-benvenuto', '');
   Object.assign(dati, {giorni: $('giorni').value, eta: $('eta').value, genere: $('genere').value});
   if (!navigator.mediaDevices?.getDisplayMedia && !prova)
-    return errore('err-benvenuto', 'Questo browser non può registrare lo schermo. Apri il link da un computer con Chrome, Edge o Firefox.');
-  mostra('s-avvio');
+    return errore('err-benvenuto', 'Questo dispositivo non può registrare lo schermo. Apri il link da un computer con Chrome, Edge o Firefox.');
+  mostra('s-avvio', 1);
 });
 
 $('b-avvia').addEventListener('click', async () => {
@@ -190,9 +399,12 @@ $('b-avvia').addEventListener('click', async () => {
       registratore = new MediaRecorder(flusso, {videoBitsPerSecond: 1_000_000});
       registratore.ondataavailable = e => e.data.size && pezzi.push(e.data);
       registratore.start(5000); // un pezzo ogni 5 s: se il browser si chiude si perde poco
-      schermo.getVideoTracks()[0].addEventListener('ended', () => { dati.note += ' condivisione interrotta dal tester a ' + secondi() + ' s;'; });
+      // "Interrompi condivisione" del browser: si chiude il test salvando quanto fatto
+      schermo.getVideoTracks()[0].addEventListener('ended', () => termina('condivisione interrotta dal browser'));
     }
     t0 = performance.now();
+    $('barra-rec').hidden = false;
+    timer = setInterval(() => { const s = secondi(); $('rec').textContent = `REC ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 1000);
     apriCompito(0);
   } catch (err) {
     errore('err-avvio', 'La registrazione non è partita: servono il permesso del microfono e la condivisione di questa scheda. Riprova.');
@@ -203,17 +415,18 @@ function apriCompito(i) {
   iCompito = i;
   const c = COMPITI[i];
   $('n-compito').textContent = i + 1;
-  $('testo-compito').innerHTML = `<p>${c.testo}</p>`;
+  $('puntini').innerHTML = COMPITI.map((_, k) => `<li class="${k < i ? 'fatto' : k === i ? 'attivo' : ''}">${k + 1}</li>`).join('');
+  $('testo-compito').textContent = c.testo;
   $('domanda-aperta').textContent = c.aperta;
-  $('scelte-seq').innerHTML = scala('seq', 7, '');
-  $('f-seq').hidden = true; $('b-finito').hidden = false;
+  $('scelte-seq').innerHTML = scala('seq', 7);
+  $('f-seq').hidden = true; $('fase-compito').hidden = false;
   $('prototipo').src = FIGMA + c.nodo;
   inizioCompito = secondi();
-  mostra('s-compito');
+  mostra('s-compito', 2 + i);
 }
 $('b-finito').addEventListener('click', () => {
   dati.compiti[iCompito] = {compito: COMPITI[iCompito].id, inizio_s: inizioCompito, fine_s: secondi()};
-  $('b-finito').hidden = true; $('f-seq').hidden = false;
+  $('fase-compito').hidden = true; $('f-seq').hidden = false;
   $('f-seq').querySelector('input').focus();
 });
 $('f-seq').addEventListener('submit', e => {
@@ -222,33 +435,65 @@ $('f-seq').addEventListener('submit', e => {
   if (!v) return errore('err-seq', 'Scegli un valore da 1 a 7.');
   errore('err-seq', '');
   dati.compiti[iCompito].seq = Number(v);
+  const ultimo = iCompito === COMPITI.length - 1;
+  $('n-conferma').textContent = iCompito + 1;
+  $('b-prossimo').textContent = ultimo ? 'Vai al questionario finale' : `Vai al compito ${iCompito + 2}`;
+  $('puntini').children[iCompito].className = 'fatto';
+  $('d-conferma').showModal();
+});
+$('b-prossimo').addEventListener('click', () => {
+  $('d-conferma').close();
   if (iCompito < COMPITI.length - 1) return apriCompito(iCompito + 1);
   $('prototipo').src = 'about:blank';
-  $('frasi-sus').innerHTML = SUS.map((f, i) => `<fieldset><legend>${i + 1}. ${f}</legend><div class="scelte">${scala('sus' + i, 5, '')}</div><div class="estremi"><span>1 Per niente d'accordo</span><span>5 Del tutto d'accordo</span></div></fieldset>`).join('');
+  $('frasi-sus').innerHTML = SUS.map((f, i) => `<fieldset class="frase scala"><legend>${i + 1}. ${f}</legend><div class="scala__valori scala__valori--5">${scala('sus' + i, 5)}</div><div class="scala__estremi"><span>1 Per niente d'accordo</span><span>5 Del tutto d'accordo</span></div></fieldset>`).join('');
   dati.inizio_sus_s = secondi();
-  mostra('s-sus');
+  mostra('s-sus', 7);
 });
-
+$('f-sus').addEventListener('change', e => {
+  const n = SUS.filter((_, i) => new FormData(e.currentTarget).get('sus' + i)).length;
+  $('contatore-sus').textContent = `${n} di 10 risposte`;
+});
 $('f-sus').addEventListener('submit', e => {
   e.preventDefault();
   const r = SUS.map((_, i) => Number(new FormData(e.target).get('sus' + i)));
-  if (r.some(v => !v)) return errore('err-sus', 'Rispondi a tutte le 10 frasi.');
+  if (r.some(v => !v)) return errore('err-sus', `Rispondi a tutte le 10 frasi (ne mancano ${r.filter(v => !v).length}).`);
   errore('err-sus', '');
   dati.sus = r;
+  termina();
+});
+
+// interruzione volontaria dalla testata
+$('b-interrompi').addEventListener('click', () => $('d-interrompi').showModal());
+$('b-interrompi-no').addEventListener('click', () => $('d-interrompi').close());
+$('b-interrompi-si').addEventListener('click', () => { $('d-interrompi').close(); termina('interrotto dal tester'); });
+
+function termina(motivo) {
+  if (chiuso) return;
+  chiuso = true;
+  clearInterval(timer);
+  $('d-conferma').open && $('d-conferma').close();
+  $('barra-rec').hidden = true;
+  $('prototipo').src = 'about:blank';
   dati.fine_s = secondi();
-  if (!registratore) return chiudi(null);
+  if (motivo) {
+    dati.note += ` ${motivo} a ${dati.fine_s} s;`;
+    $('t-fine').textContent = 'Test interrotto, grazie lo stesso';
+    $('fine-sottotitolo').textContent = 'Abbiamo salvato quello che hai fatto finora. Manca solo l\'invio dei due file.';
+  }
+  if (!registratore || registratore.state === 'inactive') return chiudi(registratore ? new Blob(pezzi, {type: registratore.mimeType}) : null);
   registratore.onstop = () => chiudi(new Blob(pezzi, {type: registratore.mimeType}));
   registratore.stop();
   registratore.stream.getTracks().forEach(t => t.stop());
-});
-
+}
 function chiudi(video) {
   const base = `${codice}-${data}`;
   const dJson = new Blob([JSON.stringify(dati, null, 2)], {type: 'application/json'});
   scarica($('l-dati'), dJson, base + '-risposte.json', 'nome-dati');
   if (video) scarica($('l-video'), video, base + '.webm', 'nome-video');
-  else $('l-video').hidden = true;
-  mostra('s-fine');
+  else { $('l-video').hidden = true; $('nome-video').textContent = '(nessun video in modalità prova)'; }
+  $('l-email').href = `mailto:contact@bysamlab.com?subject=${encodeURIComponent('Test carpooling ' + codice)}&body=${encodeURIComponent('Ciao, in allegato i due file del test (' + base + ').')}`;
+  mostra('s-fine', 8);
+  $('passi').querySelectorAll('li').forEach(li => li.className = 'fatto');
 }
 function scarica(link, blob, nome, idNome) {
   link.href = URL.createObjectURL(blob); link.download = nome;
